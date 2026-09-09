@@ -5,11 +5,11 @@ import { motion, Variants } from "framer-motion";
 import {
   ArrowUpRight,
   ExternalLink,
-  Code2,
-  BarChart2,
   Database,
   Truck,
+  Layers,
 } from "lucide-react";
+import Image from "next/image";
 
 interface Project {
   id: string;
@@ -58,14 +58,14 @@ const projects: Project[] = [
     version: "v1.2.0",
     title: "Expense Tracker — Personal Finance Management System",
     description:
-      "Developed a full-stack Expense Tracker application enabling users to manage expenses through category-based tracking and CRUD operations. Built an interactive dashboard with monthly spending analytics and integrated Gemini AI for monthly expense insights.",
+      "Developed a full-stack Expense Tracker application enabling users to manage expenses through category-based tracking and CRUD operations. Built an interactive dashboard with monthly spending analytics and integrated Gemini API for automated monthly expense insights.",
     techStack: [
       "Laravel",
       "PHP",
       "MySQL",
       "Tailwind CSS",
       "JavaScript",
-      "Gemini AI",
+      "Gemini API",
     ],
     primaryBtnText: "View Project",
     primaryBtnHref: "https://expensetracker.alwaysdata.net",
@@ -125,18 +125,18 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="w-full bg-[#030712] text-white py-20 px-6 relative overflow-hidden font-sans"
+      className="w-full bg-[#030712] text-white py-12 sm:py-20 px-4 sm:px-6 relative overflow-hidden font-sans"
     >
-      <div className="absolute top-1/3 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-purple-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-72 sm:w-96 h-72 sm:h-96 bg-purple-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto space-y-12">
+      <div className="max-w-7xl mx-auto space-y-8 sm:space-y-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="space-y-4"
+          className="space-y-3 sm:space-y-4"
         >
           <div className="inline-flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
@@ -144,11 +144,11 @@ export const ProjectsSection: React.FC = () => {
               WORK
             </span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-100">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-100">
             Featured Projects &amp; Contributions.
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base max-w-2xl">
-            Full-stack web applications, AI integrations, interactive
+          <p className="text-slate-400 text-xs sm:text-base max-w-2xl">
+            Full-stack web applications, API integrations, interactive
             marketplaces, and production backend services.
           </p>
         </motion.div>
@@ -158,62 +158,62 @@ export const ProjectsSection: React.FC = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="space-y-8"
+          className="space-y-6 sm:space-y-8"
         >
           {projects.map((project) => (
             <motion.div
               key={project.id}
               variants={cardVariants}
               whileHover={{ y: -4, borderColor: "rgba(51, 65, 85, 0.9)" }}
-              className="group relative rounded-2xl bg-slate-900/40 border border-slate-800/80 p-6 sm:p-8 backdrop-blur-md transition-all duration-300 shadow-xl overflow-hidden"
+              className="group relative rounded-2xl bg-slate-900/40 border border-slate-800/80 p-5 sm:p-8 backdrop-blur-md transition-all duration-300 shadow-xl overflow-hidden"
             >
               <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-cyan-500/20 to-transparent group-hover:via-cyan-500/50 transition duration-500" />
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 space-y-6">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`text-[10px] sm:text-xs font-mono font-semibold px-2.5 py-1 rounded-md border ${project.badgeColor}`}
-                    >
-                      {project.category}
-                    </span>
-                    <span className="font-mono text-xs text-slate-500">
-                      {project.version}
-                    </span>
-                  </div>
-
-                  {/* Project Title */}
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-100 group-hover:text-cyan-300 transition duration-300">
-                    {project.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  {/* Tech Stack Pills */}
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {project.techStack.map((tech) => (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+                {/* Content Side */}
+                <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                       <span
-                        key={tech}
-                        className="text-[11px] font-mono text-slate-400 bg-slate-800/50 border border-slate-800 px-2.5 py-1 rounded-md"
+                        className={`text-[10px] sm:text-xs font-mono font-semibold px-2.5 py-1 rounded-md border ${project.badgeColor}`}
                       >
-                        {tech}
+                        {project.category}
                       </span>
-                    ))}
-                  </div>
+                      <span className="font-mono text-xs text-slate-500">
+                        {project.version}
+                      </span>
+                    </div>
 
+                    <h3 className="text-lg sm:text-2xl font-bold text-slate-100 group-hover:text-cyan-300 transition duration-300">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+                      {project.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-[10px] sm:text-[11px] font-mono text-slate-400 bg-slate-800/50 border border-slate-800 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
                   {project.hasLinks && (
-                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
                       {project.primaryBtnText && (
                         <motion.a
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
                           href={project.primaryBtnHref || "#"}
                           target="_blank"
-                          className="flex items-center gap-2 bg-cyan-400 hover:bg-cyan-300 text-slate-950 px-4 py-2.5 rounded-lg font-semibold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(34,211,238,0.2)]"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 bg-cyan-400 hover:bg-cyan-300 text-slate-950 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-lg font-semibold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(34,211,238,0.2)]"
                         >
                           {project.primaryBtnText} <ArrowUpRight size={15} />
                         </motion.a>
@@ -225,7 +225,8 @@ export const ProjectsSection: React.FC = () => {
                           whileTap={{ scale: 0.98 }}
                           href={project.secondaryBtnHref || "#"}
                           target="_blank"
-                          className="flex items-center gap-2 text-slate-400 hover:text-white px-3 py-2.5 text-xs sm:text-sm font-medium transition"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 sm:gap-2 text-slate-400 hover:text-white px-2.5 sm:px-3 py-2 sm:py-2.5 text-xs sm:text-sm font-medium transition"
                         >
                           {project.secondaryBtnText} <ExternalLink size={14} />
                         </motion.a>
@@ -234,161 +235,139 @@ export const ProjectsSection: React.FC = () => {
                   )}
                 </div>
 
-                {/* Right Side: Graphic Visual Previews */}
-                <div className="lg:col-span-5 flex justify-center">
-                  <div className="w-full h-56 sm:h-64 rounded-xl bg-slate-950/80 border border-slate-800 p-4 relative overflow-hidden flex flex-col justify-between group-hover:border-slate-700 transition duration-300">
-                    {/* Visual 1: Inkly Code/Database Window */}
+                {/* Preview Container Side */}
+                <div className="lg:col-span-6 flex justify-center w-full items-center">
+                  <div className="w-full min-h-70 sm:min-h-80 rounded-xl bg-[#090d16] border border-slate-800/80 p-3 sm:p-4 relative overflow-hidden flex flex-col justify-center items-center group-hover:border-slate-700 transition duration-300 shadow-2xl">
                     {project.previewType === "inkly" && (
-                      <div className="font-mono text-xs space-y-2 h-full flex flex-col justify-between">
-                        <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-[11px] text-slate-500">
-                          <span className="flex items-center gap-1.5">
-                            <Code2 size={13} className="text-cyan-400" />{" "}
-                            schema.prisma
-                          </span>
-                          <span className="text-cyan-400">POSTGRESQL</span>
-                        </div>
-                        <div className="space-y-1 text-[11px] leading-relaxed text-slate-300 overflow-hidden">
-                          <p>
-                            <span className="text-purple-400">model</span>{" "}
-                            <span className="text-blue-400">Post</span> &#123;
-                          </p>
-                          <p className="pl-4">
-                            id{" "}
-                            <span className="text-slate-500">
-                              String @id @default(uuid())
-                            </span>
-                          </p>
-                          <p className="pl-4">
-                            title <span className="text-slate-500">String</span>
-                          </p>
-                          <p className="pl-4">
-                            author{" "}
-                            <span className="text-cyan-300">
-                              User @relation(...)
-                            </span>
-                          </p>
-                          <p className="pl-4">
-                            bookmarks{" "}
-                            <span className="text-purple-300">Bookmark[]</span>
-                          </p>
-                          <p className="pl-4">
-                            likes{" "}
-                            <span className="text-emerald-300">Like[]</span>
-                          </p>
-                          <p>&#125;</p>
-                        </div>
-                        <div className="bg-slate-900 border border-slate-800 p-2 rounded text-[10px] text-cyan-400 truncate">
-                          ✓ Deployed to Vercel (CI/CD Pipeline)
-                        </div>
+                      <div className="w-full h-full min-h-60 sm:min-h-75 rounded-lg overflow-hidden border border-slate-800/60 relative group-hover:border-slate-700 transition">
+                        <Image
+                          src="/img/inkly_home_screen.png"
+                          fill
+                          alt="Inkly Home Screen"
+                          sizes="(max-width: 768px) 100vw, 600px"
+                          className="object-contain object-center"
+                          priority
+                        />
                       </div>
                     )}
 
-                    {/* Visual 2: Expense Tracker Dashboard / Analytics */}
                     {project.previewType === "expense" && (
-                      <div className="h-full flex flex-col justify-between font-mono">
-                        <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-[11px] text-slate-500">
-                          <span className="flex items-center gap-1.5">
-                            <BarChart2 size={13} className="text-purple-400" />{" "}
-                            Monthly Analytics
-                          </span>
-                          <span className="text-purple-400 bg-purple-950/60 px-1.5 py-0.5 rounded border border-purple-800/50">
-                            Gemini AI Active
-                          </span>
-                        </div>
-                        <div className="flex items-end justify-between h-28 pt-4 px-2">
-                          {[40, 65, 30, 85, 50, 70, 95].map((height, i) => (
-                            <div
-                              key={i}
-                              className="flex flex-col items-center gap-2 flex-1"
-                            >
-                              <motion.div
-                                initial={{ height: 0 }}
-                                whileInView={{ height: `${height}%` }}
-                                transition={{ duration: 0.8, delay: i * 0.1 }}
-                                className={`w-full max-w-7 rounded-t ${
-                                  i >= 5
-                                    ? "bg-linear-to-t from-purple-500 to-cyan-400"
-                                    : "bg-slate-800"
-                                }`}
-                              />
-                            </div>
-                          ))}
-                        </div>
-                        <div className="bg-slate-900 border border-slate-800 p-2 rounded text-[10px] text-slate-300 truncate">
-                          <span className="text-purple-400">AI Summary:</span>{" "}
-                          Monthly spend down by 14%
-                        </div>
+                      <div className="w-full h-full min-h-55 sm:min-h-70 rounded-lg overflow-hidden border border-slate-800/60 relative group-hover:border-slate-700 transition">
+                        <Image
+                          src="/img/expense_tracker_dashboard.png"
+                          fill
+                          alt="Expense Tracker Dashboard"
+                          sizes="(max-width: 768px) 100vw, 600px"
+                          className="object-contain object-center"
+                          priority
+                        />
                       </div>
                     )}
 
-                    {/* Visual 3: Artabia Marketplace Architecture */}
                     {project.previewType === "artabia" && (
-                      <div className="h-full flex flex-col justify-between font-mono">
-                        <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-[11px] text-slate-500">
-                          <span className="flex items-center gap-1.5">
-                            <Database size={13} className="text-amber-400" />{" "}
-                            Multi-App Architecture
-                          </span>
-                          <span className="text-amber-400">
-                            LARAVEL + NEXT.JS
-                          </span>
-                        </div>
-                        <div className="space-y-2 py-2">
-                          <div className="p-2 bg-slate-900 rounded border border-slate-800 text-[11px] flex justify-between items-center">
-                            <span className="text-slate-300">
-                              User / Artist Portal
-                            </span>
-                            <span className="text-cyan-400 text-[10px]">
-                              Next.js Frontend
+                      <div className="w-full h-full flex flex-col justify-between text-xs font-sans space-y-3">
+                        <div className="flex items-center justify-between pb-2 border-b border-slate-800/80">
+                          <div className="flex items-center gap-1.5">
+                            <Layers size={14} className="text-amber-400" />
+                            <span className="font-semibold text-slate-200 text-xs">
+                              Art Marketplace Portal
                             </span>
                           </div>
-                          <div className="p-2 bg-slate-900 rounded border border-slate-800 text-[11px] flex justify-between items-center">
-                            <span className="text-slate-300">
-                              Admin Panel &amp; APIs
+                          <span className="text-[10px] font-mono text-amber-400 bg-amber-950/60 border border-amber-800/40 px-2 py-0.5 rounded">
+                            Multi-App
+                          </span>
+                        </div>
+
+                        <div className="space-y-2.5">
+                          <div className="bg-slate-900/80 border border-slate-800 rounded-lg p-2.5 sm:p-3 flex items-center justify-between">
+                            <div className="flex items-center gap-2.5">
+                              <div className="w-8 h-8 rounded bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-[10px] font-bold">
+                                ART
+                              </div>
+                              <div>
+                                <p className="text-xs font-semibold text-slate-200">
+                                  Artist Showcase UI
+                                </p>
+                                <p className="text-[10px] text-slate-400">
+                                  Next.js Frontend Client
+                                </p>
+                              </div>
+                            </div>
+                            <span className="text-[10px] text-cyan-400 font-mono">
+                              SSR Active
                             </span>
-                            <span className="text-amber-400 text-[10px]">
-                              Laravel Backend
+                          </div>
+
+                          <div className="bg-slate-900/80 border border-slate-800 rounded-lg p-2.5 sm:p-3 flex items-center justify-between">
+                            <div className="flex items-center gap-2.5">
+                              <div className="w-8 h-8 rounded bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400">
+                                <Database size={14} />
+                              </div>
+                              <div>
+                                <p className="text-xs font-semibold text-slate-200">
+                                  Admin &amp; Bidding Engine
+                                </p>
+                                <p className="text-[10px] text-slate-400">
+                                  Laravel REST API Backend
+                                </p>
+                              </div>
+                            </div>
+                            <span className="text-[10px] text-amber-400 font-mono">
+                              MySQL API
                             </span>
                           </div>
                         </div>
-                        <div className="bg-slate-900 border border-slate-800 p-2 rounded text-[10px] text-slate-400 truncate">
-                          RESTful API Integration Syncing Artworks &amp; Bids
+
+                        <div className="bg-slate-900/60 border border-slate-800 p-2.5 rounded-md text-[11px] text-slate-400 flex justify-between items-center">
+                          <span>Artwork Listings &amp; Bids</span>
+                          <span className="text-amber-400 font-mono text-[10px]">
+                            Connected
+                          </span>
                         </div>
                       </div>
                     )}
 
-                    {/* Visual 4: Logistics Platform & APIs */}
                     {project.previewType === "logistics" && (
-                      <div className="h-full flex flex-col justify-between font-mono">
-                        <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-[11px] text-slate-500">
-                          <span className="flex items-center gap-1.5">
-                            <Truck size={13} className="text-emerald-400" />{" "}
-                            Fleet &amp; Mobile API
-                          </span>
-                          <span className="text-emerald-400">
-                            RESTful Endpoints
-                          </span>
-                        </div>
-                        <div className="space-y-1.5 text-[11px] text-slate-300">
-                          <div className="flex items-center justify-between bg-slate-900 p-1.5 rounded border border-slate-800">
-                            <span className="text-emerald-400 font-bold">
-                              GET
-                            </span>
-                            <span className="text-slate-400 text-[10px]">
-                              /api/v1/shipments/track
+                      <div className="w-full h-full flex flex-col justify-between text-xs font-sans space-y-3">
+                        <div className="flex items-center justify-between pb-2 border-b border-slate-800/80">
+                          <div className="flex items-center gap-1.5">
+                            <Truck size={14} className="text-emerald-400" />
+                            <span className="font-semibold text-slate-200 text-xs">
+                              Fleet &amp; Tracking API
                             </span>
                           </div>
-                          <div className="flex items-center justify-between bg-slate-900 p-1.5 rounded border border-slate-800">
-                            <span className="text-blue-400 font-bold">
-                              POST
+                          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2 py-0.5 rounded">
+                            Mobile Backplane
+                          </span>
+                        </div>
+
+                        <div className="bg-slate-900/80 border border-slate-800 rounded-lg p-3 space-y-2.5">
+                          <div className="flex justify-between items-center text-xs">
+                            <span className="text-slate-400">
+                              Shipment #TRK-9821
                             </span>
-                            <span className="text-slate-400 text-[10px]">
-                              /api/v1/driver/status
+                            <span className="text-emerald-400 font-medium bg-emerald-950/50 px-2 py-0.5 rounded text-[10px]">
+                              In Transit
                             </span>
                           </div>
+                          <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div className="bg-emerald-400 h-full w-[70%]" />
+                          </div>
+                          <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>Origin: Warehouse A</span>
+                            <span>Destination: Hub B</span>
+                          </div>
                         </div>
-                        <div className="bg-slate-900 border border-slate-800 p-2 rounded text-[10px] text-emerald-400 truncate">
-                          ✓ High-Performance Mobile Backplane Active
+
+                        <div className="bg-slate-900/60 border border-slate-800 p-2.5 rounded-md text-xs text-slate-300 space-y-1">
+                          <div className="flex justify-between items-center">
+                            <span className="text-slate-400 text-[11px]">
+                              Mobile API Endpoints
+                            </span>
+                            <span className="text-emerald-400 font-mono text-[10px]">
+                              200 OK
+                            </span>
+                          </div>
                         </div>
                       </div>
                     )}

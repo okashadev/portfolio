@@ -85,7 +85,7 @@ export const AboutSection: React.FC = () => {
               <div className="relative w-full h-full rounded-2xl bg-slate-950 overflow-hidden flex flex-col justify-end">
                 <Image
                   src="/img/okasha_hashim.jpg"
-                  alt="Okasha Hashmi Profile"
+                  alt="Okasha Hashim Profile"
                   fill
                   className="object-cover object-center grayscale contrast-125 brightness-90 group-hover:scale-105 transition-transform duration-700 ease-out"
                   sizes="(max-width: 768px) 100vw, 400px"
@@ -137,20 +137,21 @@ export const AboutSection: React.FC = () => {
               className="space-y-4 text-slate-400 text-sm sm:text-base leading-relaxed"
             >
               <p>
-                Results-driven Web Developer proficient in{" "}
+                I&apos;m a Full-Stack Web Developer with professional experience
+                building web applications using{" "}
                 <span className="text-cyan-300 font-medium">
-                  Laravel, Next.js, React, and TypeScript
+                  Laravel, React, and Next.js
                 </span>
-                . Passionate about creating responsive frontend interfaces,
-                engineering high-performance RESTful APIs, and optimizing
-                database management.
+                . I&apos;ve worked on RESTful APIs, database-driven systems, responsive
+                interfaces, and full-stack applications.
               </p>
               <p>
-                Previously worked as a Web Developer at{" "}
-                <span className="text-slate-200 font-medium">Iplexsoft</span>,
-                where I built and maintained web applications using Laravel,
-                integrated frontend client APIs with Next.js, and designed
-                efficient MySQL databases.
+                During my time at{" "}
+                <span className="text-slate-200 font-medium">iPlexSoft</span>, I
+                contributed to building and maintaining web applications using
+                Laravel, integrating client-side APIs with Next.js, and designing
+                efficient MySQL databases. I enjoy turning real-world
+                requirements into clean, maintainable software.
               </p>
             </motion.div>
 
@@ -161,7 +162,7 @@ export const AboutSection: React.FC = () => {
               <div className="flex items-center gap-3 p-3 rounded-lg bg-slate-900/60 border border-slate-800/80 text-xs text-slate-300">
                 <Briefcase className="w-4 h-4 text-cyan-400 shrink-0" />
                 <span>
-                  Web Dev at <strong>Iplexsoft</strong> (Oct 2023 - Jan 2025)
+                  Web Dev at <strong>iPlexSoft</strong> (Nov 2023 - Jan 2025)
                 </span>
               </div>
               <div className="flex items-center gap-3 p-3 rounded-lg bg-slate-900/60 border border-slate-800/80 text-xs text-slate-300">

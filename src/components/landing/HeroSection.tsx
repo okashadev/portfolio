@@ -3,7 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { motion, Variants } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const HeroCanvas = dynamic(
   () => import("./HeroCanvas").then((mod) => mod.HeroCanvas),
@@ -45,7 +45,7 @@ export const HeroSection: React.FC = () => {
         <motion.div variants={itemVariants} className="inline-block">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs text-slate-300 backdrop-blur-sm">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Available for Full-Stack Web Development Roles</span>
+            <span>Available for Full-Stack Web Developer Roles</span>
           </div>
         </motion.div>
 
@@ -54,11 +54,10 @@ export const HeroSection: React.FC = () => {
           variants={itemVariants}
           className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] text-slate-100"
         >
-          Building Scalable Web Apps &amp;{" "}
+          Full-Stack Web Developer |{" "}
           <span className="bg-linear-to-r from-cyan-400 via-teal-300 to-purple-400 bg-clip-text text-transparent">
-            Robust API Architectures
+            Laravel, Next.js &amp; React
           </span>
-          .
         </motion.h1>
 
         {/* Subtitle / Bio */}
@@ -66,9 +65,8 @@ export const HeroSection: React.FC = () => {
           variants={itemVariants}
           className="text-slate-400 text-sm sm:text-base max-w-2xl leading-relaxed"
         >
-          Full-Stack Web Developer specializing in Next.js, React, PHP, and
-          Laravel. Focused on crafting responsive interfaces, high-performance
-          RESTful APIs, and optimized database solutions.
+          I build responsive web applications, RESTful APIs, and database-driven
+          systems using Laravel, Next.js, React, and MySQL/PostgreSQL.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -96,7 +94,6 @@ export const HeroSection: React.FC = () => {
           </motion.a>
         </motion.div>
 
-        {/* Realistic Metrics Cards */}
         <motion.div
           variants={itemVariants}
           className="grid grid-cols-3 gap-3 sm:gap-4 pt-6 max-w-xl"
@@ -105,11 +102,11 @@ export const HeroSection: React.FC = () => {
             whileHover={{ y: -4 }}
             className="bg-slate-900/40 border border-slate-800/60 p-3.5 sm:p-4 rounded-xl backdrop-blur-sm"
           >
-            <div className="text-xl sm:text-2xl font-bold text-cyan-400">
-              Full-Stack
+            <div className="text-lg sm:text-xl font-bold text-cyan-400">
+              Frontend
             </div>
             <div className="text-[11px] sm:text-xs text-slate-400 mt-1">
-              Next.js &amp; Laravel
+              Next.js &amp; React
             </div>
           </motion.div>
 
@@ -117,11 +114,11 @@ export const HeroSection: React.FC = () => {
             whileHover={{ y: -4 }}
             className="bg-slate-900/40 border border-slate-800/60 p-3.5 sm:p-4 rounded-xl backdrop-blur-sm"
           >
-            <div className="text-xl sm:text-2xl font-bold text-slate-100">
-              RESTful
+            <div className="text-lg sm:text-xl font-bold text-slate-100">
+              Backend
             </div>
             <div className="text-[11px] sm:text-xs text-slate-400 mt-1">
-              APIs &amp; Microservices
+              Laravel &amp; REST APIs
             </div>
           </motion.div>
 
@@ -129,11 +126,11 @@ export const HeroSection: React.FC = () => {
             whileHover={{ y: -4 }}
             className="bg-slate-900/40 border border-slate-800/60 p-3.5 sm:p-4 rounded-xl backdrop-blur-sm"
           >
-            <div className="text-xl sm:text-2xl font-bold text-purple-400">
-              SQL / ORM
+            <div className="text-lg sm:text-xl font-bold text-purple-400">
+              Databases
             </div>
             <div className="text-[11px] sm:text-xs text-slate-400 mt-1">
-              PostgreSQL &amp; Prisma
+              MySQL &amp; PostgreSQL
             </div>
           </motion.div>
         </motion.div>
@@ -166,8 +163,8 @@ export const HeroSection: React.FC = () => {
 
           {/* Window Footer */}
           <div className="flex items-center justify-between pt-2 border-t border-slate-800/50 text-[10px] font-mono text-slate-500 z-20">
-            <span className="text-slate-400">Full-Stack Architecture</span>
-            <span>TypeScript / PHP</span>
+            <span className="text-slate-400">Full-Stack Development</span>
+            <span>PHP / TypeScript</span>
           </div>
         </motion.div>
       </motion.div>
