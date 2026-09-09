@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
-import { Terminal, Layout, Cloud, Sparkles, CheckCircle2 } from "lucide-react";
+import { Layout, Server, Database, CheckCircle2 } from "lucide-react";
 
 interface SkillCategory {
   id: string;
@@ -16,59 +16,46 @@ interface SkillCategory {
 
 const skillCategories: SkillCategory[] = [
   {
-    id: "languages",
-    badgeNumber: "01",
-    title: "Languages & Core",
-    subtitle: "High-concurrency & low-level execution",
-    icon: <Terminal className="w-5 h-5 text-cyan-400" />,
-    iconBg: "bg-cyan-950/80 border-cyan-800/50",
-    skills: ["Rust", "TypeScript", "Go", "Python", "SQL", "C++"],
-  },
-  {
     id: "frontend",
-    badgeNumber: "02",
-    title: "Frontend & UI Systems",
-    subtitle: "Design engineering & micro-frontends",
+    badgeNumber: "01",
+    title: "Frontend Development",
+    subtitle: "User interfaces & responsive design",
     icon: <Layout className="w-5 h-5 text-purple-400" />,
     iconBg: "bg-purple-950/80 border-purple-800/50",
     skills: [
-      "React 19",
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "React.js",
       "Next.js",
       "Tailwind CSS",
-      "WebGL / Three.js",
-      "WCAG AAA Accessibility",
+      "Bootstrap",
     ],
   },
   {
-    id: "cloud",
+    id: "backend",
+    badgeNumber: "02",
+    title: "Backend Development",
+    subtitle: "Server architecture & API design",
+    icon: <Server className="w-5 h-5 text-cyan-400" />,
+    iconBg: "bg-cyan-950/80 border-cyan-800/50",
+    skills: ["PHP", "Laravel", "RESTful APIs", "MVC Architecture"],
+  },
+  {
+    id: "database-tools",
     badgeNumber: "03",
-    title: "Distributed Systems & Cloud",
-    subtitle: "High-availability telemetry & orchestration",
-    icon: <Cloud className="w-5 h-5 text-teal-400" />,
+    title: "Database & Tools",
+    subtitle: "Data management & version control",
+    icon: <Database className="w-5 h-5 text-teal-400" />,
     iconBg: "bg-teal-950/80 border-teal-800/50",
     skills: [
-      "Kubernetes",
-      "Docker",
-      "AWS & GCP",
-      "Terraform",
-      "Apache Kafka",
-      "Redis",
       "PostgreSQL",
-    ],
-  },
-  {
-    id: "architecture",
-    badgeNumber: "04",
-    title: "Architecture & Leadership",
-    subtitle: "Strategic governance & technical steering",
-    icon: <Sparkles className="w-5 h-5 text-amber-400" />,
-    iconBg: "bg-amber-950/80 border-amber-800/50",
-    skills: [
-      "System Design",
-      "CI/CD Pipelines",
-      "Tech Strategy",
-      "Mentorship",
-      "Zero-Trust Security",
+      "MySQL",
+      "Prisma ORM",
+      "Git",
+      "GitHub",
+      "Vercel",
     ],
   },
 ];
@@ -97,9 +84,9 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="w-full bg-[#030712] text-white py-20 lg:py-32 px-6 relative overflow-hidden font-sans"
+      className="w-full bg-[#030712] text-white py-20 px-6 relative overflow-hidden font-sans"
     >
-      {/* Subtle Background Glows */}
+      {/* Background Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-125 h-125 bg-cyan-500/5 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto space-y-12">
@@ -114,34 +101,33 @@ export const SkillsSection: React.FC = () => {
           <div className="inline-flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
             <span className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
-              03 // EXPERTISE
+              EXPERTISE
             </span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-100">
-            Technical capabilities &amp; modern toolchain.
+            Technical capabilities &amp; toolchain.
           </h2>
           <p className="text-slate-400 text-sm sm:text-base max-w-2xl">
-            Comprehensive mastery spanning systems programming, cloud topology,
-            frontend craft, and architectural strategy.
+            Technical skills directly aligned with building responsive frontend interfaces, robust backend APIs, and efficient database solutions.
           </p>
         </motion.div>
 
-        {/* 2x2 Grid Skills Cards */}
+        {/* Skills Cards Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
         >
           {skillCategories.map((category) => (
             <motion.div
               key={category.id}
               variants={cardVariants}
               whileHover={{ y: -4, borderColor: "rgba(51, 65, 85, 0.9)" }}
-              className="group relative rounded-2xl bg-slate-900/40 border border-slate-800/80 p-6 sm:p-8 backdrop-blur-md transition-all duration-300 shadow-xl flex flex-col justify-between overflow-hidden"
+              className="group relative rounded-2xl bg-slate-900/40 border border-slate-800/80 p-6 sm:p-8 backdrop-blur-md transition-all duration-300 shadow-xl flex flex-col justify-start overflow-hidden"
             >
-              {/* Top Subtle Border Highlight */}
+              {/* Card Top Glow Accent */}
               <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-cyan-500/20 to-transparent group-hover:via-cyan-500/50 transition duration-500" />
 
               <div className="space-y-6">
@@ -180,14 +166,6 @@ export const SkillsSection: React.FC = () => {
                     </motion.div>
                   ))}
                 </div>
-              </div>
-
-              {/* Bottom Subtle Indicator */}
-              <div className="pt-6 mt-6 border-t border-slate-800/50 flex items-center justify-between text-[11px] font-mono text-slate-500">
-                <span>PRODUCTION TESTED</span>
-                <span className="group-hover:text-cyan-400 transition">
-                  READY FOR SCALE &rarr;
-                </span>
               </div>
             </motion.div>
           ))}
