@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
           </span>
           <span className="hidden sm:inline text-slate-700">•</span>
           <span className="text-xs font-mono text-cyan-400">
-            Full-Stack &amp; Web Engineer
+            Full-Stack Web Developer
           </span>
         </motion.div>
 
