@@ -53,7 +53,7 @@ export function Work() {
             <FadeUp>
               <p className="label mb-6 text-dim-ink">(01) — Selected work</p>
             </FadeUp>
-            <h2 id="work-title" className="font-display text-[clamp(3.6rem,10.5vw,10rem)] leading-[0.88] tracking-[-0.03em]">
+            <h2 id="work-title" className="font-display text-[clamp(3.6rem,8.5vw,10rem)] leading-[0.88] tracking-[-0.03em]">
               <MaskReveal>Things I’ve</MaskReveal>
               <MaskReveal delay={0.1}>
                 <span className="italic text-ember">built</span> &amp; shipped

@@ -27,9 +27,16 @@ export function Marquee({ items }: { items: readonly string[] }) {
   const base = useMotionValue(0);
   const dir = useRef(1);
 
+  const BASE_SPEED = 0.8;
+
   const { scrollY } = useScroll();
-  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
-  const boost = useTransform(velocity, [-1500, 0, 1500], [-4, 0, 4], { clamp: false });
+  const velocity = useSpring(useVelocity(scrollY), {
+    damping: 50,
+    stiffness: 400,
+  });
+  const boost = useTransform(velocity, [-1500, 0, 1500], [-2.5, 0, 2.5], {
+    clamp: false,
+  });
   const x = useTransform(base, (v) => `${wrap(-50, 0, v)}%`);
 
   useAnimationFrame((_, delta) => {
@@ -37,22 +44,23 @@ export function Marquee({ items }: { items: readonly string[] }) {
     const b = boost.get();
     if (b < -0.05) dir.current = -1;
     else if (b > 0.05) dir.current = 1;
-    const step = dir.current * 1.6 * (delta / 1000);
+    const step = dir.current * BASE_SPEED * (delta / 1000);
     base.set(base.get() + step + dir.current * Math.abs(b) * step);
   });
 
   const row = (hidden: boolean) => (
-    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+    <ul
+      className="flex shrink-0 items-center"
+      aria-hidden={hidden || undefined}
+    >
       {[...items, ...items].map((item, i) => (
         <li key={`${item}-${i}`} className="flex items-center">
           <span
-            className={`px-[0.35em] font-display text-[clamp(3.2rem,8.5vw,8rem)] leading-none ${
-              i % 2 ? "italic" : ""
-            }`}
+            className={`px-[0.35em] font-display text-[clamp(1.8rem,3.6vw,3.25rem)] leading-none ${i % 2 ? "italic" : ""}`}
           >
             {item}
           </span>
-          <Asterisk className="text-[clamp(1.4rem,3vw,2.6rem)] text-ember" />
+         <Asterisk className="text-[clamp(0.8rem,1.3vw,1.15rem)] text-ember" />
         </li>
       ))}
     </ul>
@@ -61,7 +69,7 @@ export function Marquee({ items }: { items: readonly string[] }) {
   return (
     <div
       ref={wrapRef}
-      className="relative z-10 overflow-hidden border-y border-[var(--line-on-paper)] bg-paper py-6 sm:py-8"
+      className="relative z-10 overflow-hidden border-y border-[var(--line-on-paper)] bg-paper py-4 sm:py-5"
       aria-label="Technologies I work with"
     >
       <motion.div className="flex w-max will-change-transform" style={{ x }}>

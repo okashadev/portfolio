@@ -51,7 +51,7 @@ export function Header() {
   return (
     <>
       <motion.header
-        className="pointer-events-none fixed inset-x-0 top-0 z-[110] mix-blend-difference text-white"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[110] mix-blend-difference text-white"
         initial={{ y: -24, opacity: 0 }}
         animate={ready ? { y: 0, opacity: 1 } : undefined}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
