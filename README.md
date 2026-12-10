@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Okasha Hashim — Portfolio
 
-## Getting Started
+Personal portfolio built with **Next.js (App Router)**, **Motion**, **Lenis** and **three.js**.
 
-First, run the development server:
+## Stack
+
+| Concern        | Choice                                                    |
+| -------------- | --------------------------------------------------------- |
+| Framework      | Next.js 16 · React 19 · TypeScript                        |
+| Styling        | Tailwind CSS v4 (design tokens live in `globals.css`)     |
+| Animation      | `motion` (scroll-linked, springs, layout/presence)        |
+| Smooth scroll  | `lenis`, driven by Motion's frame loop                    |
+| 3D             | `three` (plain, no wrapper) — `components/three`          |
+| Fonts          | Self-hosted via `next/font/local` (no third-party request) |
+
+## Develop
 
 ```bash
+nvm use            # Node 22 (see .nvmrc)
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Scripts: `npm run lint` · `npm run typecheck` · `npm run build`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to edit content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Everything you would normally change is in **`src/lib/site.ts`**: contact details, projects, stack, experience.
+Replace `public/img/portrait.jpg` and project screenshots in `public/img/`.
 
-## Learn More
+## Deploy (Vercel)
 
-To learn more about Next.js, take a look at the following resources:
+1. Import the repo in Vercel (framework preset: Next.js).
+2. Add `NEXT_PUBLIC_SITE_URL` (your production domain) as an environment variable.
+3. Every push to `main` deploys; every PR gets a preview URL. GitHub Actions (`.github/workflows/ci.yml`) runs lint,
+   type-check, audit and build on each PR.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Old routes (`/about`, `/projects`, `/skills`, `/experience`, `/contact`) permanently redirect to the matching
+  section of `/` (see `next.config.ts`) so there is a single canonical page for SEO.
+- Security headers (HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`)
+  are set in `next.config.ts`.
+- Motion respects `prefers-reduced-motion`: smooth scroll, intro, cursor and 3D animation are disabled.
