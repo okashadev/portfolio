@@ -112,7 +112,7 @@ export const stack = [
     index: "02",
     title: "Server",
     note: "Logic, APIs, structure",
-    items: ["PHP", "Laravel", "REST APIs", "MVC architecture"],
+    items: ["PHP", "Laravel", "Node.js", "Express.js", "Socket.io", "REST APIs", "MVC architecture"],
   },
   {
     index: "03",
@@ -159,6 +159,9 @@ export const marquee = [
   "Next.js",
   "React",
   "TypeScript",
+  "Node.js",
+  "Express",
+  "Socket.io",
   "REST APIs",
   "PostgreSQL",
   "MySQL",

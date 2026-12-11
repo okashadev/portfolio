@@ -97,7 +97,7 @@ export function Hero() {
           className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[var(--line-on-paper)] pt-4 sm:mt-8 sm:grid-cols-3"
         >
           <Meta label="Based in">Karachi, Pakistan</Meta>
-          <Meta label="Focus">Laravel · ExpressJs · Next.js</Meta>
+          <Meta label="Focus">Laravel · Node.js · Express · Next.js</Meta>
           <p className="label hidden items-end justify-end gap-2 text-dim sm:flex">
             Scroll <ArrowDown className="text-sm" />
           </p>

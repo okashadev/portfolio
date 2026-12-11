@@ -9,7 +9,7 @@ import { ScrollWords } from "@/components/ui/ScrollWords";
 
 const facts = [
   ["Based in", "Karachi, Pakistan"],
-  ["Focus", "Laravel · Next.js · React"],
+  ["Focus", "Laravel · Node.js · Express · Next.js · React"],
   ["Education", "HDSE + SBTE, Aptech (2023 – 2026)"],
   ["Previously", "iPlexSoft, Nov 2023 – Jan 2025"],
 ] as const;
@@ -69,7 +69,7 @@ export function About() {
             <FadeUp className="max-w-xl space-y-5 text-lg leading-relaxed">
               <p>
                 I’ve built web applications, REST APIs and database-driven systems, from the first responsive layout to
-                the query behind it.
+                            the query behind it — including Node.js and Express backends with real-time features via Socket.io.
               </p>
               <p className="text-dim">
                 At iPlexSoft I started as a frontend developer and grew into full-stack work: maintaining Laravel

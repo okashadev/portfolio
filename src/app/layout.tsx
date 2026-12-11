@@ -34,7 +34,7 @@ const geistMono = Geist_Mono({
 
 const title = `${person.name} — ${person.role} in ${person.city}`;
 const description =
-  "Okasha Hashim is a full-stack web developer in Karachi building web applications, REST APIs and database-driven systems with Laravel, Next.js, React and PostgreSQL/MySQL.";
+  "Okasha Hashim is a full-stack web developer in Karachi building web applications, REST APIs and database-driven systems with Laravel, Next.js, React, Node.js, Express and PostgreSQL/MySQL.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -49,6 +49,8 @@ export const metadata: Metadata = {
     "Laravel developer",
     "Next.js developer",
     "React developer",
+    "Node.js developer",
+    "Express developer",
     "web developer portfolio",
   ],
   alternates: { canonical: "/" },
@@ -94,7 +96,7 @@ const jsonLd = {
       },
       sameAs: [person.github, person.linkedin],
       alumniOf: { "@type": "EducationalOrganization", name: "Aptech" },
-      knowsAbout: ["Laravel", "Next.js", "React", "TypeScript", "PHP", "PostgreSQL", "MySQL", "REST APIs"],
+      knowsAbout: ["Laravel", "Next.js", "React", "TypeScript", "PHP", "Node.js", "Express", "PostgreSQL", "MySQL", "REST APIs"],
     },
     {
       "@type": "WebSite",

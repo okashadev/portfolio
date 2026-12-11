@@ -34,7 +34,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30 }}>
           <span>Full-Stack Web Developer</span>
-          <span>Laravel · Next.js · React</span>
+          <span>Laravel · Node.js · Express · Next.js · React</span>
         </div>
       </div>
     ),
