@@ -34,6 +34,7 @@ html {
   background: var(--paper);
   scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
+
 }
 
 body {
@@ -59,7 +60,6 @@ body {
   border-radius: 2px;
 }
 
-/* paper grain — one static layer, no repaint cost while scrolling */
 .grain {
   position: fixed;
   inset: 0;
