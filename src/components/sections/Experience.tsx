@@ -7,7 +7,7 @@ export function Experience() {
       <div className="mx-auto max-w-[1800px]">
         <div className="mb-14 sm:mb-20">
           <FadeUp>
-            <p className="label mb-6 text-dim">(04) — Experience</p>
+            <p className="label mb-6 text-dim mt-10">(04) — Experience</p>
           </FadeUp>
           <h2 id="exp-title" className="font-display text-[clamp(3.2rem,8.5vw,8rem)] leading-[0.9] tracking-[-0.03em]">
             <MaskReveal>Where I’ve</MaskReveal>
@@ -17,7 +17,7 @@ export function Experience() {
           </h2>
         </div>
 
-        <div className="grid gap-12 border-t border-[var(--line-on-paper)] pt-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-12 border-t border-(--line-on-paper) pt-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <h3 className="font-display text-6xl leading-none sm:text-7xl">{experience.company}</h3>
@@ -40,7 +40,7 @@ export function Experience() {
 
           <ol className="lg:col-span-8">
             {experience.roles.map((role, i) => (
-              <li key={role.title} className={i ? "mt-16 border-t border-[var(--line-on-paper)] pt-10 sm:mt-20" : ""}>
+              <li key={role.title} className={i ? "mt-16 border-t border-(--line-on-paper) pt-10 sm:mt-20" : ""}>
                 <FadeUp>
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                     <h3 className="font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-none">{role.title}</h3>
@@ -60,7 +60,7 @@ export function Experience() {
                   </ul>
                   <ul className="mt-8 flex flex-wrap gap-2" aria-label={`Skills used as ${role.title}`}>
                     {role.tags.map((t) => (
-                      <li key={t} className="label rounded-full border border-[var(--line-on-paper)] px-3.5 py-2 text-dim">
+                      <li key={t} className="label rounded-full border border-(--line-on-paper) px-3.5 py-2 text-dim">
                         {t}
                       </li>
                     ))}

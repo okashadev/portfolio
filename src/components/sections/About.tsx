@@ -34,8 +34,8 @@ export function About() {
         </FadeUp>
 
         <ScrollWords
-          className="max-w-[24ch] font-display text-[clamp(2.4rem,6.4vw,6.2rem)] leading-[1.04] tracking-[-0.02em] sm:max-w-[26ch]"
-          text="I’m a full-stack developer from Karachi who turns *requirements* into working software — Laravel and REST APIs on the server, Next.js and React on the screen, MySQL or PostgreSQL underneath."
+          className="max-w-[24ch] font-display text-[clamp(2.2rem,5.4vw,5.2rem)] leading-[1.04] tracking-[-0.02em] sm:max-w-[26ch]"
+          text="Full-stack developer from Karachi. I turn *requirements* into working software."
         />
 
         <div className="mt-24 grid gap-14 sm:mt-36 lg:grid-cols-12 lg:gap-10">
@@ -43,19 +43,19 @@ export function About() {
             <motion.div
               ref={figRef}
               data-cursor="Hi"
-              className="group relative aspect-[4/5] overflow-hidden rounded-md bg-paper-2"
+              className="group relative aspect-4/5 overflow-hidden rounded-md bg-paper-2"
               initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
               whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
               viewport={{ once: true, margin: "-10% 0px" }}
               transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
             >
-              <motion.div className="absolute -inset-y-[10%] inset-x-0" style={{ y: reduce ? 0 : imgY }}>
+              <motion.div className="absolute inset-y-[-10%] inset-x-0" style={{ y: reduce ? 0 : imgY }}>
                 <Image
                   src="/img/portrait.jpg"
                   alt={`Portrait of ${person.name}`}
                   fill
                   sizes="(min-width: 1024px) 30vw, 92vw"
-                  className="object-cover grayscale contrast-[1.05] transition-[filter,transform] duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.03] group-hover:grayscale-0"
+                  className="object-cover grayscale contrast-[1.05] transition-[filter,transform] duration-700 ease-out-expo group-hover:scale-[1.03] group-hover:grayscale-0"
                 />
               </motion.div>
             </motion.div>
@@ -79,11 +79,11 @@ export function About() {
             </FadeUp>
 
             <FadeUp delay={0.1}>
-              <dl className="border-t border-[var(--line-on-paper)]">
+              <dl className="border-t border-(--line-on-paper)">
                 {facts.map(([k, v]) => (
                   <div
                     key={k}
-                    className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-[var(--line-on-paper)] py-4 sm:grid-cols-[10rem_1fr]"
+                    className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-(--line-on-paper) py-4 sm:grid-cols-[10rem_1fr]"
                   >
                     <dt className="label pt-1 text-dim">{k}</dt>
                     <dd>{v}</dd>

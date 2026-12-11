@@ -21,7 +21,6 @@ export function Work() {
   const [hover, setHover] = useState<string | null>(null);
   const reduce = useReducedMotion();
 
-  // cursor-following preview (mouse only)
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 260, damping: 28, mass: 0.5 });
@@ -45,15 +44,18 @@ export function Work() {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="relative z-10 -mt-px rounded-t-[2rem] bg-ink px-5 pb-28 pt-24 text-paper sm:rounded-t-[3rem] sm:px-10 sm:pb-40 sm:pt-36"
+      className="relative z-10 -mt-px rounded-t-4xl bg-ink px-5 pb-20 pt-20 text-paper sm:rounded-t-[3rem] sm:px-10 sm:pb-32 sm:pt-32"
     >
       <div className="mx-auto max-w-[1800px]">
-        <div className="mb-16 flex flex-col justify-between gap-8 sm:mb-24 md:flex-row md:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-16 md:flex-row md:items-end">
           <div>
             <FadeUp>
-              <p className="label mb-6 text-dim-ink">(01) — Selected work</p>
+              <p className="label mb-5 text-dim-ink">(01) — Selected work</p>
             </FadeUp>
-            <h2 id="work-title" className="font-display text-[clamp(3.6rem,8.5vw,10rem)] leading-[0.88] tracking-[-0.03em]">
+            <h2
+              id="work-title"
+              className="font-display text-[clamp(2.6rem,7vw,6.25rem)] leading-[0.92] tracking-tight"
+            >
               <MaskReveal>Things I’ve</MaskReveal>
               <MaskReveal delay={0.1}>
                 <span className="italic text-ember">built</span> &amp; shipped
@@ -62,12 +64,13 @@ export function Work() {
           </div>
           <FadeUp delay={0.2} className="max-w-sm">
             <p className="text-dim-ink">
-              Two projects I built end-to-end, and two team projects I contributed to across the stack.
+              Two projects I built end-to-end, and two team projects I
+              contributed to across the stack.
             </p>
           </FadeUp>
         </div>
 
-        <ol className="border-b border-[var(--line-on-ink)]">
+        <ol className="border-b border-(--line-on-ink)">
           {projects.map((p) => (
             <ProjectRow
               key={p.id}
@@ -81,14 +84,13 @@ export function Work() {
         </ol>
       </div>
 
-      {/* floating preview — desktop pointer only */}
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-30 hidden h-[15rem] w-[24rem] [@media(hover:hover)]:block"
+        className="pointer-events-none fixed left-0 top-0 z-30 hidden h-60 w-[24rem] [@media(hover:hover)]:block"
         style={{ x: sx, y: sy }}
       >
         <motion.div
-          className="-translate-y-1/2 translate-x-10 overflow-hidden rounded-md border border-[var(--line-on-ink)] bg-paper-2 shadow-2xl"
+          className="-translate-y-1/2 translate-x-10 overflow-hidden rounded-md border border-(--line-on-ink) bg-paper-2 shadow-2xl"
           style={{ rotate: tilt, width: "100%", height: "100%" }}
           animate={{ scale: previewId ? 1 : 0.6, opacity: previewId ? 1 : 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 28 }}
@@ -103,7 +105,10 @@ export function Work() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               >
-                <Preview project={projects.find((p) => p.id === previewId)!} sizes="384px" />
+                <Preview
+                  project={projects.find((p) => p.id === previewId)!}
+                  sizes="384px"
+                />
               </motion.div>
             )}
           </AnimatePresence>
@@ -144,7 +149,7 @@ function ProjectRow({
   const panelId = `project-${p.id}`;
 
   return (
-    <li className="border-t border-[var(--line-on-ink)]">
+    <li className="border-t border-(--line-on-ink)">
       <h3>
         <button
           type="button"
@@ -154,11 +159,13 @@ function ProjectRow({
           data-cursor={isOpen ? undefined : "Open"}
           onPointerEnter={(e) => e.pointerType === "mouse" && onHover(true)}
           onPointerLeave={() => onHover(false)}
-          className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 py-7 text-left sm:grid-cols-[5rem_1fr_16rem_3rem] sm:py-10"
+          className="group grid w-full grid-cols-[2rem_1fr_auto] items-center gap-x-3 py-5 text-left sm:grid-cols-[5rem_1fr_16rem_3rem] sm:gap-x-4 sm:py-8"
         >
-          <span className="label self-start pt-3 text-dim-ink sm:pt-5">{p.index}</span>
+          <span className="label self-start pt-2 text-dim-ink sm:pt-4">
+            {p.index}
+          </span>
           <span
-            className={`font-display text-[clamp(2.6rem,7.2vw,6.8rem)] leading-[0.95] tracking-[-0.02em] transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:translate-x-3 group-hover:italic ${
+            className={`font-display text-[clamp(1.9rem,4.6vw,4.25rem)] leading-none tracking-[-0.015em] transition-all duration-500 ease-out-expo group-hover:translate-x-3 group-hover:italic ${
               isOpen ? "italic" : ""
             }`}
           >
@@ -167,7 +174,7 @@ function ProjectRow({
           <span className="label hidden text-dim-ink sm:block">{p.kind}</span>
           <span className="flex justify-end">
             <span
-              className={`flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line-on-ink)] text-lg transition-all duration-500 group-hover:border-ember group-hover:bg-ember group-hover:text-ink ${
+              className={`flex h-9 w-9 items-center justify-center rounded-full border border-(--line-on-ink) text-base sm:h-10 sm:w-10 sm:text-lg transition-all duration-500 group-hover:border-ember group-hover:bg-ember group-hover:text-ink ${
                 isOpen ? "rotate-45 border-ember bg-ember text-ink" : ""
               }`}
             >
@@ -189,14 +196,22 @@ function ProjectRow({
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
             className="overflow-hidden"
           >
-            <div className="grid gap-10 pb-14 sm:pl-[5rem] lg:grid-cols-12 lg:gap-14">
-              <div className="flex flex-col justify-between gap-10 lg:col-span-5">
+            <div className="grid gap-8 pb-10 sm:gap-10 sm:pb-14 sm:pl-20 lg:grid-cols-12 lg:gap-14">
+              <div className="flex flex-col justify-between gap-8 sm:gap-10 lg:col-span-5">
                 <div>
                   <p className="label mb-5 text-ember sm:hidden">{p.kind}</p>
-                  <p className="max-w-md text-lg leading-relaxed text-paper/90">{p.summary}</p>
-                  <ul className="mt-8 flex flex-wrap gap-2" aria-label="Technologies used">
+                  <p className="max-w-md text-[0.95rem] leading-relaxed text-paper/90 sm:text-lg">
+                    {p.summary}
+                  </p>
+                  <ul
+                    className="mt-6 flex flex-wrap gap-2 sm:mt-8"
+                    aria-label="Technologies used"
+                  >
                     {p.stack.map((t) => (
-                      <li key={t} className="label rounded-full border border-[var(--line-on-ink)] px-3.5 py-2 text-dim-ink">
+                      <li
+                        key={t}
+                        className="label rounded-full border border-(--line-on-ink) px-3 py-1.5 text-dim-ink sm:px-3.5 sm:py-2"
+                      >
                         {t}
                       </li>
                     ))}
@@ -233,7 +248,7 @@ function ProjectRow({
               </div>
 
               <div className="lg:col-span-7">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-[var(--line-on-ink)] bg-paper-2">
+                <div className="relative aspect-16/10 overflow-hidden rounded-md border border-(--line-on-ink) bg-paper-2">
                   {p.image ? (
                     <Image
                       src={p.image.src}

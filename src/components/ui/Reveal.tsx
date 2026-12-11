@@ -1,13 +1,13 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useRef } from "react";
 import { useIntroReady } from "@/lib/ready";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 type Common = { children: React.ReactNode; className?: string; delay?: number };
 
-/** Masked slide-up for headings. `on="intro"` waits for the preloader, `on="view"` waits for scroll. */
 export function MaskReveal({
   children,
   className = "",
@@ -15,18 +15,20 @@ export function MaskReveal({
   on = "view",
 }: Common & { on?: "view" | "intro" }) {
   const ready = useIntroReady();
-  const anim =
-    on === "intro"
-      ? { animate: ready ? { y: "0%" } : undefined }
-      : { whileInView: { y: "0%" }, viewport: { once: true, margin: "-8% 0px" } };
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-8% 0px" });
+  const show = on === "intro" ? ready : inView;
 
   return (
-    <span className={`block overflow-hidden pb-[0.14em] -mb-[0.14em] ${className}`}>
+    <span
+      ref={ref}
+      className={`block overflow-hidden pb-[0.14em] mb-[-0.14em] ${className}`}
+    >
       <motion.span
         data-reveal
         className="block will-change-transform"
         initial={{ y: "112%" }}
-        {...anim}
+        animate={show ? { y: "0%" } : undefined}
         transition={{ duration: 1.1, ease: EASE, delay }}
       >
         {children}
@@ -35,7 +37,7 @@ export function MaskReveal({
   );
 }
 
-/** Soft fade + rise for blocks of content. */
+
 export function FadeUp({
   children,
   className = "",
@@ -47,7 +49,10 @@ export function FadeUp({
   const anim =
     on === "intro"
       ? { animate: ready ? { opacity: 1, y: 0 } : undefined }
-      : { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-8% 0px" } };
+      : {
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, margin: "-8% 0px" },
+        };
 
   return (
     <motion.div

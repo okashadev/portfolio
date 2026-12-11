@@ -15,14 +15,8 @@ function shouldSkip() {
 }
 const subscribe = () => () => {};
 
-/**
- * Short intro curtain, shown once per session.
- * Skipped for reduced-motion users and repeat visits (see the inline script in layout.tsx,
- * which hides it before first paint so returning visitors never see a flash).
- */
 export function Preloader() {
   const scroll = useSmoothScroll();
-  // server + hydration render the curtain; the client then re-renders with the real answer
   const skip = useSyncExternalStore(subscribe, shouldSkip, () => false);
   const [done, setDone] = useState(false);
   const [count, setCount] = useState(0);
@@ -45,10 +39,13 @@ export function Preloader() {
         } catch {}
         setDone(true);
         scroll.start();
-        window.setTimeout(setIntroReady, 350); // hero starts while the curtain is still lifting
+        window.setTimeout(setIntroReady, 350);
       },
     });
-    return () => counter.stop();
+     return () => {
+      counter.stop();
+      scroll.start();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [skip]);
 
@@ -57,7 +54,7 @@ export function Preloader() {
       {visible && (
         <motion.div
           key="preloader"
-          className="preloader fixed inset-0 z-[150] flex flex-col justify-between bg-ink p-6 text-paper sm:p-10"
+          className="preloader fixed inset-0 z-150 flex flex-col justify-between bg-ink p-6 text-paper sm:p-10"
           style={{ borderBottomLeftRadius: "50% 0vw", borderBottomRightRadius: "50% 0vw" }}
           exit={{
             y: "-100%",

@@ -17,7 +17,6 @@ export function Contact() {
     try {
       await navigator.clipboard.writeText(person.email);
     } catch {
-      // clipboard blocked (older browsers / insecure context): fall back to a hidden textarea
       const ta = document.createElement("textarea");
       ta.value = person.email;
       ta.setAttribute("readonly", "");
@@ -34,77 +33,96 @@ export function Contact() {
   };
 
   const pill =
-    "group inline-flex items-center gap-2 rounded-full border border-[var(--line-on-ink)] px-5 py-3 text-sm transition-colors hover:border-paper hover:bg-paper hover:text-ink";
+    "group inline-flex items-center gap-2 rounded-full border border-[var(--line-on-ink)] px-4 py-2.5 text-sm transition-colors hover:border-paper hover:bg-paper hover:text-ink sm:px-5 sm:py-3";
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative z-10 rounded-t-[2rem] bg-ink px-5 pb-8 pt-24 text-paper sm:rounded-t-[3rem] sm:px-10 sm:pt-36"
+      className="relative z-10 rounded-t-4xl bg-ink px-5 pb-8 pt-20 text-paper sm:rounded-t-[3rem] sm:px-10 sm:pt-28"
     >
       <div className="mx-auto max-w-[1800px]">
         <FadeUp>
-          <p className="label mb-8 text-dim-ink">(05) — Contact</p>
+          <p className="label mb-6 text-dim-ink sm:mb-8">(05) — Contact</p>
         </FadeUp>
 
         <div className="relative">
           <h2
             id="contact-title"
-            className="font-display text-[clamp(4.4rem,15vw,15rem)] leading-[0.86] tracking-[-0.04em]"
+            className="font-display text-[clamp(2.7rem,8.5vw,8.5rem)] leading-[0.92] tracking-[-0.03em]"
           >
             <MaskReveal>Let’s build</MaskReveal>
             <MaskReveal delay={0.1}>
-              something <span className="italic text-ember">good</span>.
+              something <span className="italic text-amber">good</span>.
             </MaskReveal>
           </h2>
 
-          <div className="mt-10 flex justify-start lg:absolute lg:bottom-2 lg:right-4 lg:mt-0">
+          <div className="mt-8 flex justify-start lg:absolute lg:bottom-1 lg:right-4 lg:mt-0">
             <Magnetic strength={0.35}>
               <a
                 href={`mailto:${person.email}`}
                 data-cursor="Write"
                 aria-label={`Write an email to ${person.name}`}
-                className="flex h-32 w-32 items-center justify-center rounded-full bg-ember text-ink transition-transform duration-500 hover:scale-105 sm:h-44 sm:w-44"
+                className="flex h-24 w-24 items-center justify-center rounded-full bg-ember text-ink transition-transform duration-500 hover:scale-105 sm:h-36 sm:w-36"
               >
-                <span className="flex flex-col items-center gap-1 text-center font-display text-2xl leading-none sm:text-3xl">
+                <span className="flex flex-col items-center gap-1 text-center font-display text-xl leading-none sm:text-2xl">
                   Say hello
-                  <ArrowUpRight className="text-2xl" />
+                  <ArrowUpRight className="text-xl sm:text-2xl" />
                 </span>
               </a>
             </Magnetic>
           </div>
         </div>
 
-        <FadeUp className="mt-16 max-w-xl text-lg leading-relaxed text-dim-ink sm:mt-24">
+        <FadeUp className="mt-12 max-w-xl text-base leading-relaxed text-dim-ink sm:mt-16 sm:text-lg">
           <p>
-            Looking for a full-stack developer for a web app, an API, or a database that needs untangling? Tell me
-            what you’re building. I usually reply within two hours.
+            Looking for a full-stack developer for a web app, an API, or a
+            database that needs untangling? Tell me what you’re building. I
+            usually reply within two hours.
           </p>
         </FadeUp>
 
-        <FadeUp delay={0.1} className="mt-10 border-t border-[var(--line-on-ink)] pt-8">
+        <FadeUp
+          delay={0.1}
+          className="mt-8 border-t border-(--line-on-ink) pt-6 sm:mt-10 sm:pt-8"
+        >
           <a
             href={`mailto:${person.email}`}
-            className="u-link break-all font-display text-[clamp(1.9rem,5.2vw,4.8rem)] leading-tight"
+            className="u-link break-all font-display text-[clamp(1.35rem,3.6vw,3.25rem)] leading-tight"
           >
             {person.email}
           </a>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
             <button type="button" onClick={copy} className={pill}>
               {copied ? <Check className="text-base text-ember" /> : null}
               {copied ? "Copied" : "Copy email"}
             </button>
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className={pill}>
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={pill}
+            >
               WhatsApp <ArrowUpRight />
             </a>
             <a href={person.resume} download className={pill}>
               Résumé (PDF)
             </a>
-            <a href={person.github} target="_blank" rel="noopener noreferrer" className={pill}>
+            <a
+              href={person.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={pill}
+            >
               GitHub <ArrowUpRight />
             </a>
-            <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className={pill}>
+            <a
+              href={person.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={pill}
+            >
               LinkedIn <ArrowUpRight />
             </a>
           </div>

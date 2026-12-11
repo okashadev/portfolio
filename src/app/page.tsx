@@ -11,10 +11,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Marquee items={marquee} />
       <Work />
       <About />
       <Stack />
+      <Marquee items={marquee} />
       <Experience />
       <Contact />
     </>
